@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-01",
+  "weekday": "화요일",
+  "title": "오늘의 해외 개발 소식",
+  "items": [
+    {
+      "rank": 1,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "DoorDash가 LLM 검색 비용을 98% 줄이면서 정확도는 지킨 방법",
+      "originalTitle": "DoorDash reduced LLM search costs by 98% without losing accuracy",
+      "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50703563",
+      "meta": [
+        "포인트 151",
+        "댓글 128",
+        "12-01 03:11"
+      ],
+      "summary": [
+        "DoorDash가 검색 의도 분류(QIU) 파이프라인에서 모델에 딸린 네이티브 검색을 떼어 내고 MCP 호환 검색 게이트웨이 DSG를 붙여, 검색 비용을 98% 넘게 줄이면서 정확도는 그대로 유지했다는 엔지니어링 글이다. 자사 데이터로 측정한 결과 일반 리테일 질의 7,988건에서 정확도 93.90%, 1,000건당 검색 비용 0.11달러였고, 네이티브 검색은 93.40%에 7.90달러였다. 롱테일 질의 2,335건도 87.79% 대 87.62%, 0.146달러 대 10.37달러로 같은 흐름이었다. 비용은 검색 제공자 요금만 계산하고 모델 추론 비용은 빼고 비교한 값이다.",
+        "걸렸던 문제는 검색이 모델 API 안에 묶여 있다는 점이었다. 어떤 검색 백엔드를 쓸지, 얼마나 깊게 긁을지, 어디서 얼마가 나가는지를 따로 정할 수 없고, 두 에이전트가 같은 질문을 하면 검색도 두 번 결제된다. 검색을 켜면 출력 계약도 흔들렸다. HotpotQA에서 Claude Sonnet 4의 네이티브 검색 응답 중 78.1%가 '최종 답만 출력하라'는 지시를 어기고 '검색 결과에 따르면…' 같은 설명으로 시작해 JSON 파싱이 깨졌다.",
+        "구조는 정규화한 쿼리를 정확 캐시, 의미 캐시, 제공자 폴백 체인(Serper·BrightData·Firecrawl·Exa·Tavily) 순으로 통과시키고 결과를 제목·URL·발췌로 통일해 도구 응답으로 돌려주는 방식이다. 워밍된 캐시에서는 적중률 6.2%에서 99.4%로 오르고 평균 지연이 4,570ms에서 1,465ms로 줄었으며, 검색 비용은 1,000건당 0.7385달러에서 0.0045달러가 됐다. 검색 결과 수를 2개에서 6개로 늘리면 정확도가 78.7%에서 84.9%로 올랐지만 10개로 늘려도 0.6%포인트 더 오르는 데 그쳤다. 최신성이 중요한 질의에서는 네이티브 검색이 더 강했기 때문에, 저자들은 분리형 구조를 대체재가 아니라 작업별로 고르는 라우팅 선택지로 정리했다."
+      ],
+      "take": "AI 기능의 검색 비용이 새고 있다면 모델을 바꾸기 전에 검색 계층을 떼어 내 캐시와 폴백, 검색 깊이 조절을 붙이는 쪽이 먼저다."
+    },
+    {
+      "rank": 2,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "nginx만 느려지던 원인은 리눅스 커널 cgroup의 숨은 TCP 스로틀링",
+      "originalTitle": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+      "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50699391",
+      "meta": [
+        "포인트 273",
+        "댓글 31",
+        "11-30 22:15"
+      ],
+      "summary": [
+        "CDN77이 한 엣지 서버에서 다운로드 속도가 무작위로 떨어졌다가 몇 시간 뒤 스스로 회복된다는 민원을 추적한 기록이다. ISP·피어링, tcp_rmem·tcp_wmem 같은 커널 설정, nginx 프록시 버퍼링, 디스크 I/O, CPU·메모리 포화, 커널 버전을 차례로 배제했다. 결정적인 단서는 재현 조건이었다. 같은 서버에서 curl로 직접 받으면 빠른데 nginx만 느렸고, 캐시 미스에서만 발생했으며, 재부팅하면 한동안 괜찮아졌다.",
+        "read·epoll 시스템콜을 훅해 봐도 nginx는 데이터를 밀어 넣듯 읽고 있었으므로 커널로 내려가, bpftrace kprobe를 tcp_rcv_established에 걸고 tcp_sock 필드를 찍었다. 그러자 수신 윈도 상한인 rcv_ssthresh가 광고 MSS의 정확히 4배로 눌린 값이 보였다. 그 값을 쓰는 유일한 경로가 tcp_adjust_rcv_ssthresh()이고, 여기까지 오는 길은 tcp_under_memory_pressure()가 참일 때뿐이었다. 그런데 nstat의 메모리 압박 카운터는 계속 0이었다.",
+        "원인은 TCP용 메모리 압박 검사가 전역 TCP 메모리뿐 아니라 소켓이 속한 cgroup까지 본다는 점이었다. systemd가 서비스를 각자 cgroup에 넣고 메모리 컨트롤러를 기본으로 로드하면, vmpressure()가 2MB짜리 창에서 회수 효율 40% 미만을 메모리 압박으로 판정하고 그 cgroup의 모든 소켓에 1초짜리 압박 플래그를 세운다. 여유 RAM이 수백 GB여도 캐시가 많은 서버는 계속 걸리는 구조다. CDN77은 nginx 프로세스를 루트 cgroup으로 옮겨 임시로 해결했고, 리눅스 6.19부터 memory.events 파일에서 이 방식으로 스로틀된 횟수를 세는 sock_throttled 카운터를 볼 수 있게 하는 패치를 업스트림에 넣었다."
+      ],
+      "take": "특정 프로세스만 느려지는데 커널·네트워크 지표가 깨끗하다면, 테스트 도구는 멀쩡하고 서비스만 느린지부터 확인하고 cgroup 단위 소켓 압박 플래그를 의심해 보자."
+    },
+    {
+      "rank": 3,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "Pi·OpenCode·Hermes·OpenClaw, 에이전트 하네스 네 개를 뜯어보니",
+      "originalTitle": "A Visual Guide to Agent Harnesses",
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50702171",
+      "meta": [
+        "포인트 115",
+        "댓글 17",
+        "12-01 01:45"
+      ],
+      "summary": [
+        "Maarten Grootendorst가 Pi, OpenCode, Hermes, OpenClaw 네 에이전트 하네스의 소스를 직접 읽고 30여 장의 다이어그램으로 구성과 철학을 비교한 글이다. 같은 LLM을 넣어도 하네스에 따라 전혀 다른 에이전트가 나온다는 것이 전제다. 출발점은 책에 실린 교육용 하네스 TinyAgent로, 약 600줄 파이썬 안에 추론-도구 호출-관찰을 반복하는 ReAct 루프만 담았고 네 프레임워크 모두 이 루프를 그대로 쓴다.",
+        "Pi는 서버 없이 터미널에서 도는 최소 하네스로 read·write·edit·bash 네 도구만 기본 제공한다. 컨텍스트가 184k 토큰까지 차면 오래된 턴을 요약해 압축하고 최근 20k 토큰은 원문으로 남기며, 대화를 id·parent로 이은 JSONL에 적어 git처럼 과거 턴으로 되돌려 새 가지를 만들 수 있다. 실행 중에 끼어들어 방향을 트는 steering, 도구 출력이 길면 파일로 저장하고 마지막 2,000줄만 모델에 주는 절단도 여기서 나왔다. OpenCode는 앞단에 HTTP 서버와 SQLite를 두어 터미널을 닫아도 웹·데스크톱 클라이언트가 같은 세션을 이어 가고, 여러 도구 호출을 짧은 스크립트 하나로 묶는 Code Mode, 읽기 작업을 서브에이전트에 맡기고 요약만 받는 구조, plan.md 외 편집 도구를 막는 것만으로 구현한 플랜 모드를 갖췄다.",
+        "Hermes와 OpenClaw는 코딩 하네스 위에 개인 비서 계층을 얹은 쪽이다. Hermes는 Slack·WhatsApp 같은 채팅 연동과 50개가 넘는 기본 스킬, 환경·프로젝트 사실을 담는 MEMORY.md와 사용자 취향을 담는 USER.md로 나눈 기억, 도구를 10번 넘게 쓴 세션이 끝나면 더 짧은 절차로 새 스킬을 만들어 두는 리뷰 에이전트가 특징이다. OpenClaw는 개인 DM과 그룹 채팅을 세션 단위로 갈라 개인 정보가 새지 않게 하는 멀티채널 게이트웨이, 30분마다 깨어 메시지와 할 일을 확인하는 하트비트, 압축 직전에 기억을 디스크로 흘려보내는 memory flush, BM25와 임베딩을 섞고 30일 최신성 감쇠와 MMR 재정렬을 얹은 검색, 밤마다 요약·추출·장기기억 저장 3단계로 도는 scheduled dreaming까지 갖췄다."
+      ],
+      "take": "개인 비서형 에이전트를 만들 때 베낄 것은 모델 성능이 아니라 압축, 기억 분리, 하트비트, 채널 분리 같은 하네스 설계다."
+    },
+    {
+      "rank": 4,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "Roc 0.1.0, 8년 만의 첫 번호 릴리스",
+      "originalTitle": "Roc version 0.1.0, eight years in the making",
+      "url": "https://rtfeldman.com/roc-0.1.0",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50698834",
+      "meta": [
+        "포인트 413",
+        "댓글 105",
+        "11-30 21:15"
+      ],
+      "summary": [
+        "Roc 언어가 0.1.0을 내놨다. 저자 Richard Feldman이 2018년 설계를 시작하고 2019년 첫 컴파일러 커밋을 넣은 뒤 8년 만의 첫 번호 릴리스다. Elm에서 출발했지만 Koka와 Morphic의 연구를 흡수하는 과정에서 구조적 문제를 만나 2024년에 이를 공개로 인정했고, 2025년에 컴파일러를 처음부터 다시 써서 2026년에 마무리했다. 표준 바이너리 또는 WebAssembly로 컴파일되고 핫 리로딩이 기본으로 붙는다.",
+        "언어 설계는 Hindley-Milner 타입 추론에 순수성 추론과 정적 디스패치를 더한 형태이고, 플랫폼과 애플리케이션을 나누는 구조로 FFI 없이 저수준 언어 위에 올라간다. 성능은 저자가 공개한 커뮤니티 프로젝트 벤치마크 기준으로, roc-deflate가 C의 libdeflate와 겨룬 144개 압축 벤치마크에서 중앙값이 M1 맥북프로 2.6%, 라이젠 3900X 8.9% 느린 수준이었다. 이 수치는 저자와 기여자가 측정해 공개한 값이다.",
+        "이미 커뮤니티 프로젝트가 붙어 있다. roc-redis(러스트 redis-rs와 비교), roc-regex(러스트 regex 크레이트와 성능 비교 문서 공개), axum 위에 올린 웹 프레임워크 roux, 게임 엔진 rocco 등이 0.1.0 기준으로 돌아간다. 다만 0.1이지 1.0이 아니므로 안정성 보장은 아직 없고, 설치와 언어 레퍼런스, Zulip 커뮤니티는 roc-lang.org에서 볼 수 있다."
+      ],
+      "take": "실무에 바로 넣을 단계는 아니지만, 자동 메모리 관리와 메모리 안전성을 함께 가져가려는 설계와 플랫폼 구조는 시간 날 때 읽어 볼 값이 있다."
+    },
+    {
+      "rank": 5,
+      "source": "github",
+      "sourceName": "GitHub",
+      "title": "제출 전에 앱스토어 거절 사유를 잡는 app-store-compliance",
+      "originalTitle": "mjmirza / app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "discussionUrl": null,
+      "meta": [
+        "Shell",
+        "별 9,735",
+        "오늘 +539"
+      ],
+      "summary": [
+        "App Store와 Google Play 심사에서 반려되는 사유를 제출 전에 잡는 오픈소스 플레이북이다. 문서화된 거절 패턴 128건과 대응법, 개인정보 매니페스트와 Data safety 점검, EU AI Act·DSA·COPPA 같은 규제 마감 117건 추적, AI 코딩 도구에 붙이는 스킬까지 함께 들어 있다. 셸 스크립트 하나가 Xcode 프로젝트나 안드로이드 앱 폴더를 스캔해 치명적인 항목부터 파일과 줄까지 짚어 준다.",
+        "쓰는 법은 저장소를 클론한 뒤 `bash agent-os/hooks/app-store-compliance-guard.sh \"/앱/경로\"` 한 줄이다. 작은 프로젝트는 1초, 큰 프로젝트는 1분 안쪽에 끝나고, 마지막 줄이 `BLOCKED.`면 고쳐야 할 치명적 위험이 있다는 뜻, `CLEAR.`면 코드상 치명적 위험은 없다는 뜻이다. 룰 팩이 60일을 넘기면 `Rule pack STALE.`로 알려 주고 git pull로 갱신하게 한다. Expo처럼 네이티브 폴더가 없는 앱은 app.json·app.config에서 purpose string과 권한을 읽는다.",
+        "README는 승인을 보장하지 않는다고 먼저 못 박고, 스캔이 증명할 수 있는 것과 사람이 직접 확인해야 하는 계정·리스팅 항목을 구분해 적었다. Claude Code, Codex, Gemini CLI, Cursor 같은 도구에 훅으로 걸어 제출할 때마다 자동으로 돌릴 수 있다."
+      ],
+      "take": "iOS 앱을 직접 내는 1인 개발자라면 반려 1순위인 데모 계정과 개인정보 선언부터 이 스캔으로 확인해 보는 게 싸게 먹힌다."
+    },
+    {
+      "rank": 6,
+      "source": "github",
+      "sourceName": "GitHub",
+      "title": "공개 제보 681건을 스킬로 만든 버그헌팅 번들 Claude-BugHunter",
+      "originalTitle": "elementalsouls / Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "discussionUrl": null,
+      "meta": [
+        "Python",
+        "별 30,075",
+        "오늘 +1,514"
+      ],
+      "summary": [
+        "Claude Code용 버그헌팅·레드팀 스킬 묶음이다. 스킬 85개, 슬래시 명령 16개, 공개된 HackerOne 제보 681건에서 뽑은 패턴을 24개 취약점 클래스로 정리했고, M365·Entra·Okta·vCenter·SSL-VPN·SharePoint·클라우드 IAM 같은 기업 인프라 공격 체인과 Burp MCP 연동까지 포함한다. 방법론, 웹 취약점 헌팅, 경계 장비 공략, 검증·보고의 네 층으로 나뉜다.",
+        "설치는 Claude Code 안에서 `/plugin marketplace add elementalsouls/Claude-BugHunter` 뒤 `/plugin install claude-bughunter@elementalsouls`. 스킬 이름을 외울 필요 없이 'acme.com이 범위 안인데 정찰부터 하고 표면을 정리해 줘' 같은 말을 하면 맞는 스킬이 자동으로 로드된다. HackerOne API 토큰 입력은 선택이고, 비워 두면 공개 프로그램 범위 조회와 중복 제보 검색만 쓴다.",
+        "SKILL.md 형식을 쓰는 다른 하네스에서도 그대로 돈다. Claude Code, OpenCode, Codex CLI, Hermes Agent, 구글 AntiGravity에 한 명령으로 설치되고, MIT 라이선스다."
+      ],
+      "take": "남의 서비스에 쓰기 전에 DVWA나 OWASP Juice Shop 같은 연습용 타깃에서 먼저 돌려 보고, 허가받은 범위를 벗어나지 않는지 확인하는 게 먼저다."
+    }
+  ]
+}
