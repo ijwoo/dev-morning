@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-03",
+  "weekday": "목요일",
+  "title": "오늘의 해외 개발 소식",
+  "items": [
+    {
+      "rank": 1,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "NSA, 국가안보시스템에 양자내성암호 즉시 전환 권고",
+      "originalTitle": "NSA advises immediate transition to post-quantum cryptography",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50730738",
+      "meta": [
+        "포인트 1,358",
+        "댓글 781",
+        "12-03 00:52"
+      ],
+      "summary": [
+        "미국 국가안보국(NSA)이 12월 2일 국가안보시스템(NSS) 운영자와 벤더에게 양자내성암호(PQC)로의 전환을 즉시 앞당기라고 권고했다. 발표문은 일부 프런티어 SI 기업들이 기존 암호 체계의 보안에 영향을 주는 최근 발견을 미 정부에 책임 공개한 점과 양자 컴퓨팅 우려를 함께 언급했다. 공격자가 암호화된 통신을 미리 수집해 두었다가 추후 복호화하는 위협이 이미 진행 중이라는 경고다.",
+        "권고안은 기존 시스템에서 쓰이는 공개키 알고리즘, 전자서명, 펌웨어 검증 방식 같은 암호 의존성을 전수 목록화하고 CNSA 2.0(상용 국가안보 알고리즘 스위트 2.0) 도입을 우선시하라고 주문했다. 특히 장비 수명 동안 교체가 어렵거나 불가능한 펌웨어 서명과 하드웨어 신뢰 루트는 도입 단계부터 양자내성 보호를 적용해야 추후 막대한 하드웨어 교체 비용을 피할 수 있다고 짚었다.",
+        "일반 웹 서비스도 무관하지 않다. 향후 알고리즘 교체에 대비해 시스템이 충분한 연산 여유와 메모리를 갖춘 암호 민첩성(cryptographic agility)을 확보해야 하며, 같은 날 WireGuard와 OpenSSH 진영에서도 양자내성 키 교환 관련 논의가 잇따라 올라왔다."
+      ],
+      "take": "당장 서비스 인증서를 갈아엎을 단계는 아니지만, 새로 고르는 라이브러리나 인프라가 TLS/SSH 양자내성 키 교환을 지원하는지 확인해 둘 시점이다."
+    },
+    {
+      "rank": 2,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "3시간 넘게 타임아웃 나던 모노레포 CI를 1분 미만으로 줄인 방법",
+      "originalTitle": "Subminute CI",
+      "url": "https://engineering.moab.com/posts/subminute-ci/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50732761",
+      "meta": [
+        "포인트 113",
+        "댓글 44",
+        "12-03 02:54"
+      ],
+      "summary": [
+        "장비 업종용 ERP를 만드는 Moab이 수백만 줄 규모 모노레포(Python·Flask·SQLAlchemy·Postgres·React/TS)의 CI 중앙값을 1분 미만으로 낮추고 유지한 과정을 공개했다. 기존 GitHub Actions에서 pytest와 xdist로 돌리던 테스트는 글 작성 시점 기준 3시간 타임아웃에 걸릴 정도였지만, 병렬화·캐싱·하드웨어·불필요 요소 제거 네 가지 축으로 전 층을 깎아냈다.",
+        "병렬화에서는 앱을 초기화한 뒤 얼려 vCPU 수만큼 fork하고, 직전 실행 시간 지표와 최장 처리 시간(LPT) 휴리스틱으로 테스트를 분배했다. 캐싱에서는 러너에 영구 디스크를 붙여 git 미러와 Docker 이미지, S3의 개발 DB 스냅샷을 재사용해 DDL과 픽스처 로딩을 없앴다. 하드웨어는 32 vCPU 1대보다 16 vCPU 2대가 기동이 빨라(8~12초) 이를 택했다.",
+        "제거 영역에서는 지연 임포트, 초기 임포트 중 GC 생략, Pydantic 모델·Flask 라우트 지연 빌드, commit 대신 flush로 픽스처 저장, uv·ruff·ty·bun·oxlint 교체까지 챙겼다. 다만 변경 파일 기반의 테스트 선별 실행만은 신뢰성을 이유로 쓰지 않고 매번 전체 유닛 테스트를 돌린다고 밝혔다."
+      ],
+      "take": "에이전트가 PR을 자주 여는 환경일수록 CI 대기 시간이 병목이 된다. 테스트 수를 줄이기 전에 러너 기동, DB 스냅샷, 도구 교체부터 손보는 편이 안전하다."
+    },
+    {
+      "rank": 3,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "에이전트가 짜는 코드를 위한 형식 검증 언어 Truss",
+      "originalTitle": "Truss: A programming language optimized for agent-written software",
+      "url": "https://github.com/finiteloop/truss",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50733838",
+      "meta": [
+        "포인트 77",
+        "댓글 54",
+        "12-03 03:51"
+      ],
+      "summary": [
+        "브렛 테일러가 공개한 프로토타입 언어 Truss는 사람이 손으로 쓰기 편한 문법 대신, AI 에이전트가 작성 시점에 토큰을 더 써서 정확성과 성능을 증명하고 사람은 검증만 하도록 설계됐다. 패키지 단위가 계약(contract)으로 나뉘며, 함수의 반환값·메모리 접근 범위·상태 변경·종료 보장까지 사전에 명시한다.",
+        "구현체(provider)는 계약과 나란히 증명 파일(package.proof)을 함께 둔다. 패키지를 가져다 쓰는 쪽은 구현체마다 매번 무거운 증명을 다시 만들지 않고 계약과 증명 파일의 정합성만 빠르게 검사하면 되므로, 대형 코드베이스에서도 형식 검증이 확장된다는 설명이다. 표준 라이브러리 예시에는 정렬, SHA-256 스트리밍, HTTP 응답 프레이밍, ZIP 해제, 소켓 재사용 방지 등이 포함됐다.",
+        "컴파일러는 코드 생성 단계까지 관측 가능한 동작 보존을 검증한다. 아직 실험적인 프로토타입 단계이지만, 에이전트가 코드를 대량 생산하는 시대에 '작성 편의'에서 '검증 가능성'으로 언어 설계 기준을 옮기려는 시도로 주목받았다."
+      ],
+      "take": "당장 실무에 쓸 단계는 아니지만, 에이전트 코드에 테스트보다 강한 '계약과 증명'을 붙이는 흐름이 어디로 가는지 가늠하기 좋다."
+    },
+    {
+      "rank": 4,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "17년 차 프리랜서 웹 개발자가 말하는 외주 시장의 끝과 새 재미",
+      "originalTitle": "The end of freelance web development",
+      "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50732864",
+      "meta": [
+        "포인트 238",
+        "댓글 214",
+        "12-03 03:00"
+      ],
+      "summary": [
+        "17년간 프리랜서 웹 개발을 해온 저자가 최근 몇 달 사이 고객들이 적은 토큰 비용으로 더 나은 결과물을 직접 뽑아내면서 기존 외주 비즈니스가 더는 성립하지 않게 됐다고 적었다. 코딩 에이전트를 다루는 일이 일종의 관리직처럼 보이지만 실제로는 출력물을 한 줄씩 검수해야 하는 '끝없는 코드 리뷰'이자 마이크로매니지먼트에 가깝다고 평했다.",
+        "그럼에도 개발 지식이 결과물이 엉터리인지 판별하는 데 여전히 유효하며, 에이전트 덕분에 1인 개발자가 다룰 수 있는 영역이 크게 넓어졌다고 강조했다. 저자는 클로드 코드에 macOS 기본 사전 번들 예시와 XML 원본을 넘겨 며칠 만에 일본어-프랑스어 사전을 만들고, 2011년판 프랑스어 사전 앱의 바이너리 `.DAT` 파일을 역공학해 네이티브 macOS 사전과 음성 발음까지 복원했다.",
+        "또한 Demucs와 WhisperX, Opus 5.5를 엮어 영상에서 음성을 분리해 일본어 자막을 뽑고 프랑스어로 번역하는 파이프라인을 몇 시간 만에 구축했다. 커리어 전환의 불안감은 크지만 기술 실험 자체는 어느 때보다 재미있다는 소회로 글을 맺었다."
+      ],
+      "take": "단순 웹사이트 제작 단가는 내려갔지만, 기존 바이너리나 미디어 파이프라인을 혼자 엮어 제품으로 만드는 1인 개발자의 레버리지는 오히려 커졌다."
+    },
+    {
+      "rank": 5,
+      "source": "github",
+      "sourceName": "GitHub",
+      "title": "모든 소프트웨어를 에이전트용 CLI로 바꾸는 CLI-Anything",
+      "originalTitle": "HKUDS / CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "discussionUrl": null,
+      "meta": [
+        "Python",
+        "별 69,924",
+        "오늘 +578"
+      ],
+      "summary": [
+        "사람용 GUI나 복잡한 앱을 AI 에이전트가 바로 호출할 수 있는 명령줄 도구(CLI)와 스킬로 감싸 주는 오픈소스 프로젝트다. `pip install cli-anything-hub`로 CLI-Hub를 깔면 커뮤니티가 만든 각종 도구의 CLI 하네스를 검색·설치해 Claude Code, Cursor, OpenClaw 같은 에이전트에서 곧바로 쓸 수 있다.",
+        "최근 업데이트로 모든 `SKILL.md`를 최상위 `skills/` 디렉터리 아래로 통합해 `npx skills add` 한 줄로 설치할 수 있게 정리했고, Obsidian·Joplin·Calibre·QGIS·n8n·LibreOffice·Zoom·Safari 등 다양한 소프트웨어용 CLI가 레지스트리에 합류했다. XML·SVG 파싱에는 `defusedxml`을 적용하고 토큰 파일 경로 이탈 방지 등 보안 점검도 병행하고 있다.",
+        "Apache-2.0 라이선스이며 에이전트가 생성한 CLI와 라이브 프리뷰를 통해 실제 결과물(3D 씬, 다이어그램, 자막 등)을 뽑는 데모도 제공한다. GUI 자동화 대신 표준 입출력과 JSON 응답 기반 CLI를 씌워 에이전트 안정성을 높이는 접근이다."
+      ],
+      "take": "브라우저나 GUI 클릭으로 매번 막히는 작업이 있다면, 해당 앱을 CLI 하네스로 감싸 둔 레지스트리부터 뒤져 보는 편이 빠르다."
+    },
+    {
+      "rank": 6,
+      "source": "github",
+      "sourceName": "GitHub",
+      "title": "App Store·Google Play 리젝을 제출 전에 잡는 컴플라이언스 가드",
+      "originalTitle": "mjmirza / app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "discussionUrl": null,
+      "meta": [
+        "Python",
+        "별 10,570",
+        "오늘 +395"
+      ],
+      "summary": [
+        "iOS와 안드로이드 앱을 스토어에 올리기 전에 흔한 심사 거절 원인을 미리 스캔해 주는 오픈소스 플레이북 겸 사전 점검 스크립트다. 128개의 실제 리젝 패턴과 수정 방법, 프라이버시 매니페스트·데이터 보안 점검, EU AI 법·DSA·COPPA 등 117개 규제 마감일 정보를 담고 있다.",
+        "터미널에서 저장소를 내려받고 `app-store-compliance-guard.sh`에 앱 폴더 경로를 넘기면 몇 초에서 1분 안에 스캔이 끝난다. 특히 현대 심사 거절의 가장 큰 원인인 '라이브 백엔드와 연결된 데모 계정'과 '실제 런타임 동작·SDK와 일치하는 프라이버시 선언'을 최우선으로 점검하며, 치명적 위험이 있으면 `BLOCKED.`와 파일·줄 번호, 수정법을 출력한다.",
+        "Claude Code·Codex·Cursor·Gemini CLI 등 주요 AI 코딩 도구용 훅과 `/app-store-audit` 스킬도 제공해, 제출 명령을 실행하기 전에 자동으로 검사를 걸 수 있다. 다만 코드 스캔이 통과(`CLEAR.`)해도 계정·스토어 등록 정보 등 사람이 봐야 하는 항목은 체크리스트로 직접 확인해야 하며 승인을 보장하지는 않는다고 명시했다."
+      ],
+      "take": "1인 앱을 TestFlight에서 정식 심사로 넘기기 전, 1분짜리 사전 스크립트로 데모 계정과 프라이버시 매니페스트 누락만 걸러도 며칠씩 밀리는 리젝을 줄일 수 있다."
+    }
+  ]
+}
