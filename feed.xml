@@ -6,7 +6,55 @@
     <description>Hacker News와 GitHub 트렌딩에서 고른 해외 개발 소식을 3줄 요약과 한 줄 평으로 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://ijwoo.github.io/dev-morning/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <item>
+      <title>유럽연합 컨소시엄, 학습 데이터까지 공개한 9B 모델 Prelude</title>
+      <link>https://openeurollm.eu/blog/prelude-announcement</link>
+      <guid isPermaLink="false">2026-12-04-1-https://openeurollm.eu/blog/prelude-announcement</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;유럽연합이 지원하는 OpenEuroLLM 컨소시엄이 첫 모델 Prelude 9B를 공개했다. Qwen 3 구조를 따른 36층 dense 디코더로, 이탈리아 CINECA의 레오나르도 슈퍼컴퓨터에서 GPU 1,024개로 약 10조 토큰을 학습했다. 4K 문맥으로 학습한 뒤 256K까지 늘렸고, 35개 언어를 담은 256K SentencePiece 토크나이저를 직접 만들었다.&lt;/p&gt;&lt;p&gt;가중치만 연 것이 아니다. 기본 모델과 어닐링 전후 체크포인트, 중간 체크포인트, 학습 데이터와 설정, 학습 코드, W&amp;amp;B 로그, 평가 결과까지 Apache 2.0으로 함께 열었다. 데이터는 80%가 영어·수학·코드이고 나머지 20%를 다른 언어에 나눴다.&lt;/p&gt;&lt;p&gt;지금 나온 것은 지시 튜닝 전 기본 모델이다. 거절이나 대화 능력이 없어 그대로 챗봇으로 쓸 수 없고, 지식 컷오프는 2025년 말이다. 다국어 벤치마크에서는 오픈 모델 가운데 상위권이라고 밝혔지만 자체 평가이고, 고자원 언어에 강하다는 단서를 달았다. 지시 튜닝 버전은 몇 주 안에 낸다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 데이터와 학습 로그까지 열린 9B 기본 모델은 파인튜닝 실험대가 된다. 한국어는 35개 언어에 들지만 성능은 직접 재봐야 한다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 638 · 댓글 155 · 12-04 02:32&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>무료 터미널 Rex, 에이전트가 조종하는 CLI까지 열었다</title>
+      <link>https://www.superlogical.com/updates/rex-available-to-everyone</link>
+      <guid isPermaLink="false">2026-12-04-2-https://www.superlogical.com/updates/rex-available-to-everyone</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;Superlogical이 10월 5일부터 두 달간 베타로 돌린 터미널 Rex를 대기 명단 없이 모두에게 열었다. 초대받은 사람이 14만 명에 가까웠고 지금은 수만 명이 매일 쓴다고 밝혔다. macOS 네이티브 앱과 아이폰·아이패드 클라이언트, 리눅스·윈도우·FreeBSD용 서버로 나뉜다.&lt;/p&gt;&lt;p&gt;세션이 서버에서 돌아 접속이 끊겨도 이어지고, 서버가 재시작되거나 크래시가 나도 에디터와 REPL, 에이전트가 있던 자리로 돌아온다. SSH와 유닉스 소켓, Tailscale로 붙고 다른 기기에서 복사한 텍스트와 이미지를 그대로 붙여 넣는다.&lt;/p&gt;&lt;p&gt;에이전트와 스크립트가 터미널을 직접 다루도록 CLI를 열었다. 새 팬에 명령을 띄우고 끝날 때까지 기다린 뒤 화면과 스크롤백을 읽고 입력을 보내는 식이라, 화면을 긁는 대신 정해진 방식으로 상태를 주고받는다. 계정도 과금도 텔레메트리도 없고, 윈도우 클라이언트는 아직 알파다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 오래 걸리는 작업을 여러 기기에서 이어 보는 용도라면 바로 써볼 만하다. 에이전트용 CLI는 아직 초기라 곁가지 작업에 먼저 붙여 보는 게 낫다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 499 · 댓글 194 · 12-04 02:20&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>오픈 웨이트 모델은 폐쇄 모델보다 얼마나 뒤처지나</title>
+      <link>https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html</link>
+      <guid isPermaLink="false">2026-12-04-3-https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;세바스찬 라슈카가 2024년 5월부터 2026년 12월까지 오픈 웨이트 모델이 폐쇄 모델 최전선에 얼마나 뒤졌는지 Artificial Analysis Progress Index v1로 계산했다. 가중치가 공개된 날 그 점수와 같거나 높은 폐쇄 모델이 처음 나온 날의 차이를 지연으로 본다.&lt;/p&gt;&lt;p&gt;공개 시점 기준으로 Llama 3.1 405B는 71일, DeepSeek-R1은 130일, Kimi K3는 95일, 아마존 Ergo는 175일 뒤졌다. 12월 3일 현재 최전선은 Claude Fable 5.2(368점)이고, Kimi K3.1 Pro(337점)는 93일 전 Fable 5.1 수준, Ergo(323점)는 177일 전 Fable 5 수준이다.&lt;/p&gt;&lt;p&gt;이 지표로는 중국과 미국 오픈 웨이트 선두가 약 3개월 차이다. 다만 평가 지수가 버전마다 바뀌어 v1으로 고정했고, 각 연구소가 비공개 모델로 더 일찍 같은 점수에 닿았을 수 있다는 단서를 달았다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 오픈 웨이트가 3~6개월 뒤진다는 감각을 숫자로 확인할 수 있다. 사내 모델을 고를 때 최신 폐쇄 모델과 견줄 기준선으로 쓰기 좋다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 421 · 댓글 343 · 12-04 01:22&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>LZ4보다 두 배 빠르게 푸는 압축 라이브러리 misa77</title>
+      <link>https://github.com/welcome-to-the-sunny-side/misa77</link>
+      <guid isPermaLink="false">2026-12-04-4-https://github.com/welcome-to-the-sunny-side/misa77</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;한 번 쓰고 여러 번 읽는 데이터를 겨냥한 LZ 계열 압축 라이브러리 misa77 0.9.0이 공개됐다. 압축 속도를 포기하는 대신 단일 스레드 메모리 안에서의 해제 속도를 최우선으로 잡았고, 입력 크기와 상관없이 압축 중 메모리 사용량이 일정하다.&lt;/p&gt;&lt;p&gt;작성자가 lzbench로 잰 실리시아 코퍼스(212MB)에서 레벨 3은 원본을 42.59%로 줄이면서 5,909MB/s로 풀었다. LZ4 1.11은 47.32%에 2,551MB/s다. zstd급 압축률을 내는 레벨 11~13은 2,600MB/s 안팎으로 풀어 zstd 최고 압축 레벨(870MB/s)보다 세 배 가까이 빠르다. 대신 레벨 6은 압축 속도가 1.79MB/s로 매우 느리다.&lt;/p&gt;&lt;p&gt;손상되거나 악의적인 입력에도 해제기가 예외 없이 끝나고 메모리 경계를 넘지 않도록 보장한다고 밝혔다. 수치는 작성자가 i7-14650HX 한 코어에서 잰 것이고 lzbench와 TurboBench로 재현할 수 있다. MIT 라이선스다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 로그나 캐시처럼 쓰기는 드물고 읽기가 잦은 데이터에 맞는 선택지다. 실제 데이터로 압축률과 해제 속도를 같이 재보고 갈아타는 게 안전하다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 244 · 댓글 78 · 12-03 17:07&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>에이전트가 브랜드에 맞는 다이어그램을 HTML 한 장으로 그린다</title>
+      <link>https://github.com/cathrynlavery/diagram-design</link>
+      <guid isPermaLink="false">2026-12-04-5-https://github.com/cathrynlavery/diagram-design</guid>
+      <category>GitHub</category>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;클로드 코드와 코덱스, 커서, 코파일럿 같은 에이전트에 붙여 쓰는 다이어그램 스킬이다. 아키텍처 그림이나 사분면 차트, 시퀀스 다이어그램을 평문으로 요청하면 54가지 유형 가운데 골라 자체 완결형 HTML+SVG 파일 하나로 그려 준다.&lt;/p&gt;&lt;p&gt;사이트 주소를 넘겨 팔레트와 글꼴을 읽어 오게 하면 이후 그림이 그 사이트 디자인을 따르고, Mermaid와 PlantUML을 가져오거나 내보내는 명령도 있다. 그림자를 쓰지 않는 편집 디자인 톤을 내세우고, 결과가 더블클릭으로 열리는 단일 파일이라 공유와 보관이 쉽다.&lt;/p&gt;&lt;p&gt;npx skills add 한 줄이나 클로드 코드 마켓플레이스로 설치하고 MIT 라이선스다. 별 7만8,500개에 오늘만 761개가 늘었다. 클로드 데스크톱은 업로드 파일 수 제한 때문에 별도 빌드 스크립트로 ZIP을 만들어 올려야 한다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 설계 문서나 발표 자료에 쓸 그림을 매번 손으로 그렸다면, 색과 글꼴을 사이트에서 끌어오는 방식이 특히 편하다.&lt;/p&gt;&lt;p&gt;GitHub · HTML · 별 78,531 · 오늘 +761&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>링크 하나로 쇼츠까지, 로컬에서 도는 오픈소스 클리핑 도구</title>
+      <link>https://github.com/zhouxiaoka/autoclip</link>
+      <guid isPermaLink="false">2026-12-04-6-https://github.com/zhouxiaoka/autoclip</guid>
+      <category>GitHub</category>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;OpusClip 대안을 표방하는 로컬 우선 AI 클리핑 데스크톱 앱이다. 유튜브 쇼츠와 틱톡, 릴스, 샤오홍슈, 빌리빌리까지 겨냥해 링크나 파일을 넣으면 9:16 클립을 뽑고, 화자를 따라가며 자막과 커버, 제목, 게시 문구를 붙인다. MIT 라이선스에 별 2만1,500개, 오늘만 702개가 늘었다.&lt;/p&gt;&lt;p&gt;v1.6에서 AI 스타일 클로너가 들어갔다. 마음에 드는 쇼츠 하나를 넣으면 글꼴과 색, 모션, 3D 깊이를 1분 안팎에 템플릿(.zip)으로 뽑아 내 영상에 적용하고 브랜드 색으로 바꿀 수 있다. 기본 5개에 핫업데이트 31개를 더한 36개 템플릿과, OBS·트위치·유튜브·킥·디스코드·로컬 녹화를 받는 라이브 리플레이 탭도 생겼다.&lt;/p&gt;&lt;p&gt;컷과 렌더가 전부 내 컴퓨터에서 돌고, API 키를 넣거나 Ollama·LM Studio와 Whisper·SenseVoice로 완전 오프라인으로도 된다. MCP 서버와 에이전트 스킬 설치를 지원해 클로드 코드 같은 도구에서 호출할 수 있고, 애플 실리콘 맥과 윈도우 설치 파일을 낸다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 쇼츠를 직접 만들어 올리는 채널이라면 한 번 붙여 볼 만하다. 자동으로 잡아 주는 컷은 초안으로 쓰고 최종 컷은 직접 보는 전제가 맞다.&lt;/p&gt;&lt;p&gt;GitHub · Python · 별 21,545 · 오늘 +702&lt;/p&gt;</description>
+    </item>
     <item>
       <title>NSA, 국가안보시스템에 양자내성암호 즉시 전환 권고</title>
       <link>https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/</link>
