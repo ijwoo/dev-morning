@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-10",
+  "weekday": "목요일",
+  "title": "오늘의 해외 개발 소식",
+  "items": [
+    {
+      "rank": 1,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "구글 Anneal, 러스트 프로그램을 Lean 4로 정형 검증",
+      "originalTitle": "google / anneal",
+      "url": "https://github.com/google/anneal",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50818064",
+      "meta": [
+        "포인트 730",
+        "댓글 205",
+        "12-09 12:30"
+      ],
+      "summary": [
+        "구글이 러스트 프로그램을 Lean 4로 검증하는 도구 Anneal을 공개했다. 프로그램, 원하는 동작의 명세, 명세를 지킨다는 증명 세 가지를 받아 서로 맞는지 확인하고, 무엇이 증명됐고 무엇을 가정했고 무엇이 틀렸는지 사람이 읽을 수 있는 영수증으로 낸다. 컴파일러가 보장하는 메모리 안전을 넘어, unsafe 코드와 그 바깥의 다른 정확성 속성까지 대상으로 삼는다.",
+        "검증은 평소 컴파일 옆에서 돌고, 증명 의무가 남으면 러스트 진단 문법으로 왜 그 속성이 깨졌는지 설명한다. 결과물에는 Anneal 자신을 포함해 암묵적으로 믿고 있는 코드와 가정의 목록(감사 로그)이 함께 붙는다. 그 코드가 맞고 가정이 타당한데 오류가 없으면 프로그램은 명세를 만족한다는 것이 이 도구의 약속이다.",
+        "아직 알파 품질이다. README는 정확성의 신뢰할 만한 판정기는 아니지만 버그 가능성을 짚는 판정기로는 쓸 만하다고 적었다. cargo install --locked cargo-anneal@<version> 뒤 cargo anneal setup으로 설치하고, Nix 빌드도 있다. 아파치 2.0, 별 2,620개. 레포는 11월 24일에 열렸는데 이슈 102개와 PR 427개가 이미 쌓여 있다."
+      ],
+      "take": "unsafe 코드가 섞인 크레이트를 쓰는 쪽이라면, '무엇이 증명됐고 무엇을 가정했는지' 목록을 남긴다는 발상부터 참고할 만하다. CI에 걸기 전에 알파라는 점은 감안하고."
+    },
+    {
+      "rank": 2,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "Theta — 뉴럴넷의 가중치를 데이터로 학습한 첫 파운데이션 모델",
+      "originalTitle": "Theta – A foundation model trained on neural network weights directly",
+      "url": "https://weightspacelabs.ai/theta/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50823377",
+      "meta": [
+        "포인트 437",
+        "댓글 154",
+        "12-09 23:59"
+      ],
+      "summary": [
+        "가중치 공간 연구소(Weight Space Labs)와 장크트갈렌대 연구진이 12월 8일 Theta를 공개했다. 텍스트나 이미지가 아니라 뉴럴넷 그 자체를 학습 데이터로 삼은 3B 모델이다. 허깅페이스의 320만 개 공개 모델에서 5만 개를 골라 1,700억 weight token으로 사전학습했고, 임의의 네트워크를 256차원 토큰으로 인코딩하고 다시 기능하는 가중치로 디코딩한다.",
+        "자체 측정 결과는 이렇다. 처음 보는 네트워크를 2배 압축해 재구성하고, 다시 만든 ResNet-50이 ImageNet top-1 60.4%, 잠재공간에서 10스텝 다듬으면 67.4%까지 올라간다(원본 76.3%). 잠재공간을 따라 이동하며 학습시키면 CIFAR-10 CNN이 Adam으로 가중치를 직접 학습할 때보다 2.8배 적은 스텝으로 66% 테스트 정확도에 닿았다. 학습 모델 5만 개 중 94%는 잠재공간 최근접 이웃이 같은 도메인이었다.",
+        "LLM에게 가중치를 텍스트로 읽혀 고치는 기존 방식은 모델 하나에 수백만 토큰이 들지만, 잠재공간에서는 GPU 한 장으로 초 단위에 다룬다. 저자들도 첫걸음이라고 말하는 초기 연구이고, 코드와 가중치는 GitHub와 허깅페이스에 공개돼 있다. 위 수치는 모두 연구진 자체 측정이다."
+      ],
+      "take": "당장 쓸 도구는 아니지만, 모델을 '저장·검색·계보 추적의 단위'로 보는 관점은 로컬 모델을 여러 개 굴릴 때 값이 있다."
+    },
+    {
+      "rank": 3,
+      "source": "hn",
+      "sourceName": "Hacker News",
+      "title": "마이크로소프트 12월 패치, 1,326개 결함과 아직 안 막힌 OWA 제로데이",
+      "originalTitle": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50828392",
+      "meta": [
+        "포인트 35",
+        "댓글 10",
+        "12-10 05:34"
+      ],
+      "summary": [
+        "마이크로소프트가 12월 패치로 윈도와 관련 제품의 취약점 1,326개를 고쳤다. 두 번째로 큰 규모의 패치 화요일이고, 그중 105개는 사전 조작 없이 원격 장악이 가능한 치명 등급이다. 함께 알린 것이 더 급하다. 아직 패치가 없는 Exchange OWA의 XSS 결함(CVE-2026-145693)이 실제 공격에 쓰이고 있다.",
+        "공격자는 악성 스크립트가 든 메일을 보내고 사용자가 웹 아웃룩에서 그 메일을 열기를 기다린다. 열리면 공격자는 피해자 이름으로 메일을 읽고 보낼 수 있다. 마이크로소프트는 7월 CVE-2026-42897 때 쓴 임시 완화책을 다시 켰고 영구 수정 일정은 말하지 않았다. 부작용도 그대로다. 웹 아웃룩에서 달력 인쇄가 안 되고, 인라인 이미지가 안 뜨고, 게시한 달력이 HTTP 500을 내고, OWACalendar.Proxy 상태 점검이 비정상으로 뜬다.",
+        "7월 이후 완화책을 제거하라고 안내받았던 서버는 직접 되살려야 하고, Exchange 2016·2019는 아예 수정 대상이 아니라 영구 취약으로 보라는 답이다. 이번에 같이 볼 것은 Azure API Management의 CVE-2026-139934(CVSS 9.8, 실제 악용, API 자격증명 탈취)와 IIS에서 web.config 같은 비밀을 빼 가는 'iisbleed' CVE-2026-145705다. 마이크로소프트는 AI 덕에 대량 패치가 월 단위 일상이 됐다고 하고, 테너블은 이 속도면 2027년에 1만2천~1만5천 개가 나올 것으로 본다."
+      ],
+      "take": "윈도 서버나 IIS를 굴린다면 이번 주에 OWA 완화 상태와 탈취된 API 자격증명 교체부터 확인하는 게 순서다."
+    },
+    {
+      "rank": 4,
+      "source": "github",
+      "sourceName": "GitHub",
+      "title": "Magnitude — GPU·RAM·SSD를 합쳐 맥과 PC에서 모델을 돌리는 추론 엔진",
+      "originalTitle": "magnitudedev / magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "discussionUrl": null,
+      "meta": [
+        "Rust",
+        "별 14,679",
+        "오늘 +1,585"
+      ],
+      "summary": [
+        "러스트로 만든 오픈소스(아파치 2.0) 추론 엔진이다. 모델을 GPU에 다 올리지 못할 때 전문가(expert) 가중치를 RAM과 SSD로 흘려보내, 흔한 맥과 PC에서도 큰 모델을 돌리게 한다. 애플 실리콘, 엔비디아, AMD, 인텔, CPU만 있는 기계까지 지원한다고 밝힌다.",
+        "설치 파일(macOS dmg, 윈도 exe, 리눅스 deb/rpm/pacman)이나 curl 설치 스크립트, 도커로 깔고, 쓰던 코딩 에이전트(Pi, OpenCode, Hermes, Codex 등)에 한 번에 연결한다. 칩에 맞춰 커널을 모델별로 컴파일하고, 에이전트 여러 개가 동시에 붙을 때 KV 메모리와 공유 prefix 캐시를 유연하게 잡는 구조라고 설명한다.",
+        "별 14,679개(오늘 +1,585), 6월에 공개돼 계속 업데이트 중이다. README는 Desktop 0.3.21·0.3.22에서 앱 내 업데이트가 실패하니 새 설치 파일로 덮어쓰라고 경고한다(모델·대화·설정은 유지된다). 벤치마크는 자체 측정으로, Qwen 3.8 Flash Next와 DeepSeek V4.1 Flash를 맥 미니 M5 Pro, RTX 3090, DGX Spark, RTX 5090에서 비교해 걸어뒀다."
+      ],
+      "take": "맥 미니에서 로컬 모델을 굴린다면 같은 모델·같은 프롬프트로 초당 토큰만 재보면 판단이 끝난다. 설치가 한 번이라 시험 비용은 낮다."
+    },
+    {
+      "rank": 5,
+      "source": "github",
+      "sourceName": "GitHub",
+      "title": "Hindsight — 기억하는 데서 나아가 학습하는 에이전트 메모리",
+      "originalTitle": "hindsightai / hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "discussionUrl": null,
+      "meta": [
+        "Python",
+        "별 68,305",
+        "오늘 +1,563"
+      ],
+      "summary": [
+        "MIT 라이선스 에이전트 메모리 시스템이다. 만든 회사 Vectorize는 Hindsight AI로 이름을 바꿨고 프로젝트도 hindsightai 조직으로 옮겼다. 대화 이력을 잘 꺼내오는 데 그치지 않고, 에이전트가 시간이 지나며 배우게 만드는 것을 목표로 내세운다.",
+        "서버를 띄우고 파이썬·타입스크립트 클라이언트를 붙이거나, 서버 없이 임베디드 모드로 쓰고, MCP 서버나 LLM 래퍼 두 줄로 기존 에이전트에 끼울 수도 있다. retain·recall·reflect 세 동작과 관찰(observations), 멘탈 모델과 페이지, 결정 모델, 메모리 뱅크 같은 개념으로 구조를 잡았다. RAG와 지식그래프의 한계를 없앤다고 주장한다.",
+        "별 68,305개(오늘 +1,563), 2025년 10월에 공개된 프로젝트다. README는 LongMemEval에서 최고 성능이라고 밝히고, 그 수치는 버지니아텍 Sanghani 센터와 워싱턴포스트가 독립 재현했다고 적는다. 다만 경쟁 솔루션 점수는 각 벤더 자체 보고이고, 포춘500에서 쓴다는 문구도 회사 쪽 주장이다."
+      ],
+      "take": "내 비서 앱의 기억 구조를 다시 손볼 때, '회수'와 '학습'을 나눠 본다는 발상만으로도 값을 한다."
+    },
+    {
+      "rank": 6,
+      "source": "github",
+      "sourceName": "GitHub",
+      "title": "context-mode — 코딩 에이전트 컨텍스트에서 도구 출력 걷어내기",
+      "originalTitle": "mksglu / context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "discussionUrl": null,
+      "meta": [
+        "JavaScript",
+        "별 35,355",
+        "오늘 +175"
+      ],
+      "summary": [
+        "코딩 에이전트의 컨텍스트 창을 아끼는 로컬 플러그인이다. 파일 읽기, 명령 실행, 페이지 요청 결과를 로컬 샌드박스에서 돌리고 원문은 SQLite FTS5 색인에 두고, 에이전트가 물어본 부분만 돌려준다. 클로드 코드, 코덱스, 제미나이 CLI, 코파일럿 CLI 등 11개 에이전트를 지원한다.",
+        "README에 붙은 자체 벤치(2026-11-01)를 보면 10KB 이상 출력 36행에서 중앙값 99.4%의 바이트를 줄였다고 한다. 디버깅 세션 한 번은 281,261바이트가 3,266바이트로 줄어 약 7만 토큰이 817토큰이 됐고, 컴팩션 뒤 재개는 442,893바이트가 2,019바이트가 됐다. 토큰 수는 4바이트당 1토큰으로 잡은 추정치다.",
+        "색인은 ~/.context-mode 아래 프로젝트별 context.db로 두고 텔레메트리는 보내지 않으며, 설치 뒤에는 오프라인으로도 돈다. 라이선스는 ELv2라 소스는 열려 있지만 오픈소스는 아니고, 같은 회사의 호스팅 Gateway는 별도 유료 서비스다. 별 35,355개, npm 다운로드 110만 회(README 기준 12-09)."
+      ],
+      "take": "긴 디버깅 세션에서 토큰이 새는 게 아깝다면, 훅 하나 붙이는 비용으로 내 저장소에서 얼마나 줄어드는지 먼저 재보면 된다."
+    }
+  ]
+}
