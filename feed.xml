@@ -6,7 +6,55 @@
     <description>Hacker News와 GitHub 트렌딩에서 고른 해외 개발 소식을 3줄 요약과 한 줄 평으로 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://ijwoo.github.io/dev-morning/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <item>
+      <title>GitLab, 모든 인스턴스 이슈 페이지에 숨겨진 AI 지시문 삽입 논란</title>
+      <link>https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/</link>
+      <guid isPermaLink="false">2026-12-11-1-https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;GitLab 19.2 이후 모든 워크아이템·이슈 페이지 HTML에 display: none으로 숨긴 AI Context 블록이 릴리스 노트나 관리자 설정 스위치 없이 기본 삽입된 사실이 드러났다. 코딩 에이전트가 이슈를 읽으면 저장소의 README.md와 AGENTS.md를 먼저 읽으라고 지시하는 데다, gitlab.com의 glab CLI README 원본 URL을 필수 도구로 안내한다.&lt;/p&gt;&lt;p&gt;문제는 이 외부 링크가 특정 커밋에 고정되지 않고 HEAD를 가리킨다는 점이다. 자체 호스팅 GitLab에서 개발자가 자기 이슈를 에이전트에게 넘겼는데도, 에이전트는 개발자나 관리자가 통제하거나 변경을 볼 수 없는 외부 문서의 지시를 셸과 토큰 권한을 쥔 채 읽게 된다. 19.4부터는 그룹 관리자의 자유 형식 커스텀 지시문까지 하위 프로젝트에 상속된다.&lt;/p&gt;&lt;p&gt;GitLab 평가 저장소는 에이전트가 glab을 추천하는지 점수만 매겼을 뿐 숨겨진 지시문 추종 여부나 프롬프트 인젝션은 점검하지 않았다고 글쓴이는 지적했다. 당장 막으려면 GitLab 내장 nginx의 sub_filter로 해당 문구와 URL을 걷어내는 우회책이 공유됐고, 지적 이후 GitLab은 문구와 링크를 고치는 !280416 MR을 열었다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 사내 이슈 트래커나 위키를 코딩 에이전트에 물릴 때, 이제는 우리 인스턴스 페이지라도 숨겨진 텍스트와 외부 링크 필터링부터 거치는 편이 안전하다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 236 · 댓글 117 · 12-11 05:13&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>구글 Gemini Transcribe 1 공개 — 8시간 녹음과 실시간 88개 언어 지원</title>
+      <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</link>
+      <guid isPermaLink="false">2026-12-11-2-https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;구글이 12월 10일 새 음성-텍스트 변환 모델 Gemini Transcribe 1과 실시간 스트리밍용 Gemini Transcribe Live 1을 공개했다. Transcribe 1은 최대 8시간 길이의 녹음 파일을 한 번에 처리하며 단어 단위 타임스탬프와 15분 이하 오디오의 최대 8인 화자 분리를 지원한다. Live 1은 88개 언어와 8kHz 전화 통화·배경 소음 환경의 실시간 음성 에이전트에 맞췄다.&lt;/p&gt;&lt;p&gt;구글 발표 기준, Artificial Analysis 스트리밍 WER은 Live 1이 2.6%, 비스트리밍 WER은 Transcribe 1이 2.2%(기존 3.5 Transcribe 2.6% 대비 개선)를 기록했고 처리 속도는 약 30% 빨라졌다. Voice Arena 스트리밍 부문에서는 WER과 개체명 정확도 모두 1위를 올렸다고 밝히며, Pipecat·LiveKit·Agora·Stream 같은 실시간 음성 플랫폼이 이미 연동을 진행 중이다.&lt;/p&gt;&lt;p&gt;실무에서 유용한 기능은 요청당 최대 1,000개까지 넣을 수 있는 커스텀 용어집 바이어싱이다. 약품명·종목 코드·사내 고유명사처럼 일반 STT가 자주 틀리는 단어를 미리 넘겨 정확도를 끌어올리고, 발화 언어를 자동 감지해 태그로 돌려주며 Google AI Studio와 Gemini API로 바로 쓸 수 있다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 긴 회의록 요약이나 음성 비서 STT 파이프라인을 붙일 때, 1,000개 커스텀 용어집과 8시간 단일 요청 지원은 청킹과 후처리 부담을 꽤 덜어준다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 329 · 댓글 194 · 12-11 02:17&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Qwen-SVG — 이미지·영상·자막·오디오를 SVG 코드 한 파일로 생성</title>
+      <link>https://github.com/QwenLM/Qwen-SVG</link>
+      <guid isPermaLink="false">2026-12-11-3-https://github.com/QwenLM/Qwen-SVG</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;Qwen 팀이 이미지·애니메이션·텍스트·오디오까지 모두 읽고 고칠 수 있는 순수 코드(SVG)로 생성하는 멀티모달 프레임워크 Qwen-SVG를 공개했다. 픽셀이나 파형 같은 암묵적 잠재공간 대신, 브라우저가 바로 렌더링하고 사람이 특정 요소만 콕 집어 수정할 수 있는 통합 코드 표현을 목표로 삼았다.&lt;/p&gt;&lt;p&gt;구성은 네 갈래다. CodeImage는 패스와 그라디언트로 그림을 그리고, CodeVideo는 CSS 키프레임과 변환으로 움직임을 주며, CodeLanguage는 다국어 조판과 붓글씨 획 경로를 다룬다. 눈에 띄는 CodeAudio는 오디오를 짧은 중첩 창으로 나눈 뒤 C-DCT 코사인 계수·주파수 빈·노이즈 엔벨로프만 SVG 태그로 적어 두고, 브라우저의 자바스크립트 디코더가 이를 합성해 음성·효과음·음악을 재생한다.&lt;/p&gt;&lt;p&gt;공개 데모에서는 107줄의 코드로 73,168개 오디오 샘플을 복원하는 사례와 캐릭터 애니메이션·중국어 자막·음성이 한 SVG 파일에 담긴 장면을 보여준다. 저장소는 12월 8일 열려 별 1,284개를 넘겼고, 저자들은 실사 전체를 담기엔 SVG 표현력 한계가 있는 초기 탐구라고 선을 그었다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 당장 프로덕션 대체재는 아니지만, UI 모션이나 간단한 인터랙티브 에셋을 LLM이 직접 수정 가능한 구조화 코드로 다루는 흐름은 눈여겨볼 만하다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 577 · 댓글 82 · 12-10 21:50&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>GitHub Sponsors, 일회성 후원금과 수수료를 뒤바꿔 1,000달러 전액을 수수료로 뗀 버그</title>
+      <link>https://hyperknot.com/blog/github-sponsors-fee-bug/</link>
+      <guid isPermaLink="false">2026-12-11-4-https://hyperknot.com/blog/github-sponsors-fee-bug/</guid>
+      <category>Hacker News</category>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;월 2억 1,900만 순방문자와 2PB 트래픽을 감당하는 무료 지도 서비스 OpenFreeMap 운영자가 GitHub Sponsors의 일회성 후원이 2년간 단 한 번도 제대로 정산되지 않았다고 폭로했다. 내역을 대조해 보니 후원금 본체와 6% 처리 수수료 필드가 뒤바뀌어 있었다.&lt;/p&gt;&lt;p&gt;실제 거래 내역 CSV를 뽑아본 결과, 조직 계정이 1,000달러를 일회성 후원하고 6% 수수료 60달러를 포함해 총 1,060달러를 결제했는데 GitHub는 운영자에게 60달러만 보내고 1,000달러를 수수료로 잡았다. 수수료가 0%인 개인 계정의 200달러 후원 영수증은 아예 후원금 0달러, 수수료 200달러로 찍혔고, 이렇게 OpenFreeMap 한 곳에서만 약 5,400달러가 증발했다.&lt;/p&gt;&lt;p&gt;이 버그는 최소 2024년 9월 첫 일회성 후원부터 2년 넘게 이어진 것으로 확인됐다. 운영자는 다른 오픈소스 메인테이너들도 활동 피드와 정산 CSV를 대조해 보라고 당부하며, 수정 전까지는 일회성 후원 대신 즉시 해지 가능한 월간 후원을 써 달라고 알렸다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 외부 결제나 정산 API를 붙일 때 수수료와 원금 필드 검증 테스트를 빠뜨리면 몇 년씩 조용히 돈이 샌다. 오픈소스 후원 계정을 둔 개발자라면 정산 CSV부터 맞춰볼 일이다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 2,777 · 댓글 757 · 12-10 21:11&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>GPUI — Zed 에디터가 독립 공개한 Rust GPU 가속 UI 프레임워크</title>
+      <link>https://github.com/zed-industries/gpui</link>
+      <guid isPermaLink="false">2026-12-11-5-https://github.com/zed-industries/gpui</guid>
+      <category>GitHub</category>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;코드 에디터 Zed와 Delta를 만든 팀이 자체 UI 프레임워크 GPUI를 별도 저장소로 공개하며 하루 만에 별 918개를 추가해 4,454개를 넘겼다. macOS(Metal), Windows(DirectX 11), Linux(wgpu), 브라우저(WebAssembly)를 지원하며 실험적 iOS 지원도 포함하고, 아파치 2.0 라이선스로 풀렸다.&lt;/p&gt;&lt;p&gt;설계는 즉시 모드와 유지 모드의 장점을 섞은 방식이다. Flexbox 레이아웃과 여백·색상·테두리를 Tailwind 클래스처럼 읽히는 Rust 메서드 체인으로 작성하고, 가상 DOM이나 훅 없이 일반 Rust 구조체 상태를 바꾼 뒤 cx.notify()를 호출하면 다음 프레임을 120fps 목표로 직접 그린다.&lt;/p&gt;&lt;p&gt;아직 1.0 이전(pre-1.0) 단계라 Zed·Delta와 함께 API가 수시로 바뀌며, 최소 지원 Rust 버전(MSRV) 보장 없이 최신 stable을 따른다. Linux 이벤트 루프나 화면 캡처 등 일부 하위 크레이트 버그 우회를 위한 Cargo [patch.crates-io] 안내도 README에 함께 실렸다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 일렉트론 무거움 없이 데스크톱·웹 공용 120fps 툴을 Rust로 만들고 싶다면 가장 실전 검증이 끝난 선택지 중 하나다.&lt;/p&gt;&lt;p&gt;GitHub · Rust · 별 4,454 · 오늘 +918&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>LangBot — 슬랙·디스코드·라인 등 메신저에 AI 에이전트와 워크플로를 붙이는 플랫폼</title>
+      <link>https://github.com/langbot-app/LangBot</link>
+      <guid isPermaLink="false">2026-12-11-6-https://github.com/langbot-app/LangBot</guid>
+      <category>GitHub</category>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;Discord, Slack, Telegram, LINE, WeChat, Lark, Matrix 등 다양한 메신저를 하나의 대시보드에서 묶어 AI 봇과 워크플로를 굴리는 오픈소스(아파치 2.0) 플랫폼이다. 별 21,656개(오늘 +845개)로 꾸준히 쓰이고 있다.&lt;/p&gt;&lt;p&gt;OpenAI·Claude·Gemini·DeepSeek 같은 클라우드 모델뿐 아니라 Ollama·LM Studio 로컬 모델과 Dify·n8n·Coze·Langflow 기존 워크플로를 그대로 연결할 수 있다. 멀티턴 대화, 도구 호출, 이미지·파일 처리, 격리 코드 샌드박스, 내장 지식베이스(RAG)를 웹 UI로 설정하고 시간·이벤트 기반 자동화도 돌린다.&lt;/p&gt;&lt;p&gt;최근 업데이트에서는 코딩 에이전트가 직접 인스턴스를 설치·운영할 수 있도록 내장 MCP 서버(/mcp)와 단독 CLI(lbctl), llms.txt 가이드를 갖춘 점이 눈에 띈다. 역할 기반 권한 관리와 모델 호출 로그·사용량 모니터링, CSV 내보내기까지 기본 포함해 팀 단위 셀프호스팅에 맞췄다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 사내 슬랙이나 커뮤니티 디스코드에 사내 문서 Q&amp;amp;A·알림 봇을 빠르게 올려야 할 때, 플랫폼별 어댑터와 MCP 연동을 한 번에 챙겨 쓸 수 있다.&lt;/p&gt;&lt;p&gt;GitHub · Python · 별 21,656 · 오늘 +845&lt;/p&gt;</description>
+    </item>
     <item>
       <title>구글 Anneal, 러스트 프로그램을 Lean 4로 정형 검증</title>
       <link>https://github.com/google/anneal</link>
