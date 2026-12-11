@@ -6,7 +6,55 @@
     <description>Hacker News와 GitHub 트렌딩에서 고른 해외 개발 소식을 3줄 요약과 한 줄 평으로 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://ijwoo.github.io/dev-morning/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 11 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <item>
+      <title>OpenAI, GPT-6.3 Astra 공개 — 프론티어 성능을 4분의 1 비용에</title>
+      <link>https://openai.com/index/introducing-gpt-6-3-astra/</link>
+      <guid isPermaLink="false">2026-12-12-1-https://openai.com/index/introducing-gpt-6-3-astra/</guid>
+      <category>Hacker News</category>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;OpenAI가 새 플래그십 GPT-6.3 Astra를 내놨다. 입력 27만2천 토큰 이하 요청은 100만 토큰당 8달러/40달러로 이전 6.2 Astra와 같은 가격이고, 그보다 긴 요청은 16달러/60달러가 요청 전체에 매겨진다(Artificial Analysis가 정리한 가격표).&lt;/p&gt;&lt;p&gt;벤더 자체 측정으로는 Terminal-Bench 4.1에서 Gemini 4 Neon과 Claude Fable 5.2를 앞서면서 Fable 대비 태스크당 10분의 1 비용이라고 밝혔다. 서드파티 집계에서도 Intelligence Index 64로 Fable 5.2(65)에 1점 뒤지는 2위인데, 태스크당 6.13달러로 Fable의 26.54달러보다 약 4배 싸다. 대신 출력 토큰을 6분의 1로 쓴다(Artificial Analysis 측정).&lt;/p&gt;&lt;p&gt;처음으로 소리와 움직임을 도구 없이 토큰으로 직접 읽는다. 오디오를 전사 없이 토큰으로 처리하고, 영상은 프레임을 묶어 인코딩해 토큰을 줄인다. 다만 AA-Omniscience 환각률은 5포인트 올라 64%로, GPT-6.2 Astra와 Claude Fable 5.2(59%)보다 높다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 같은 예산으로 더 많이 돌려보고 싶은 에이전트 작업에는 바로 후보가 된다. 환각률이 올라간 건 사실이니 검증 단계는 그대로 두고 모델만 바꾸는 게 맞다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 840 · 댓글 478 · 12-12 03:57&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OpenFace — 공개 모델이 사라져도 남는 토렌트 아카이브</title>
+      <link>https://openface.co/</link>
+      <guid isPermaLink="false">2026-12-12-2-https://openface.co/</guid>
+      <category>Hacker News</category>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;공개 모델 가중치와 데이터셋을 한 회사 서버에 기대지 않고 비트토렌트 v2 스웜·HTTP WebSeed·HF_ENDPOINT 미러로 보존하는 아카이브가 문을 열었다. 허깅페이스에서 페이지가 내려가도 계속 받을 수 있게 하는 게 목적이다.&lt;/p&gt;&lt;p&gt;아카이브마다 실제 .torrent와 SHA-256, Ed25519 서명을 붙여 검증하고, 남은 복제본 수에 따라 immortal(10개 이상)·vulnerable(3~9)·endangered(3개 미만)로 나눠 위험한 것부터 자동으로 시딩한다. openface pull Qwen/Qwen3-0.6B-FP8 --seed 한 줄이면 받으면서 시더가 된다.&lt;/p&gt;&lt;p&gt;디스크만 내놓는 참여도 된다. openface seed-hf-cache --seed는 이미 받아둔 허깅페이스 캐시를 복사 없이 그대로 공유하고, VPS나 Tor .onion에 카탈로그 JSONL과 토렌트 인덱스만 두는 독립 미러도 돌릴 수 있다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 로컬 모델을 자주 받아 쓰는 쪽이면 HF_ENDPOINT만 이쪽으로 바꿔두는 것만으로 다운로드가 막힐 때의 대비가 생긴다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 811 · 댓글 162 · 12-11 17:57&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Postgres 19, JIT 기본값을 다시 끈다</title>
+      <link>https://www.snowflake.com/en/blog/engineering/postgres-19-jit-default-change/</link>
+      <guid isPermaLink="false">2026-12-12-3-https://www.snowflake.com/en/blog/engineering/postgres-19-jit-default-change/</guid>
+      <category>Hacker News</category>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;Postgres 19부터 JIT 기본값이 꺼진다. 12~18까지 7개 메이저 버전 동안 켜져 있던 걸 되돌리는 것으로, 플래너가 컴파일 비용을 제때 예측하지 못해 짧은 쿼리가 오히려 느려지는 사고가 잦았던 게 이유다. AWS·MS·구글 같은 대형 배포도 이미 꺼둔 상태라 커뮤니티가 그쪽 기본값을 따라간 셈이다.&lt;/p&gt;&lt;p&gt;글쓴이 실측을 보면 갈린다. 1,000만 행 넓은 집계는 JIT를 켜면 2.0초에서 1.5초로 줄지만(컴파일 100ms), 5,000행 인덱스 조회에 강제로 켜면 0.8ms가 60ms가 된다. numeric 컬럼은 JIT 이득이 거의 없고 int·float 계산이 많은 스캔에서 효과가 크다.&lt;/p&gt;&lt;p&gt;분석 쿼리를 JIT에 기대고 있었다면 업그레이드 후 느려질 수 있다. jit=on을 되살리고 jit_above_cost(기본 100,000)·jit_optimize_above_cost(500,000) 문턱으로 조절한 뒤, EXPLAIN (ANALYZE)의 JIT 블록에서 컴파일 시간을 확인하면 된다. LLVM 없이 빌드된 배포판에서는 jit=on이 조용히 아무 일도 하지 않으니 pg_jit_available()로 먼저 확인해야 한다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; OLTP 위주 서비스라면 19로 올릴 때 따로 할 일이 없다. 무거운 집계가 있는 DB만 업그레이드 전에 JIT를 켜고 끄며 한 번 재보면 된다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 49 · 댓글 16 · 12-11 22:56&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Crush v1.0 — 터미널 에이전트가 진짜 터미널을 직접 몬다</title>
+      <link>https://github.com/charmbracelet/crush/releases/tag/v1.0.0</link>
+      <guid isPermaLink="false">2026-12-12-4-https://github.com/charmbracelet/crush/releases/tag/v1.0.0</guid>
+      <category>Hacker News</category>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;Charm의 터미널 코딩 에이전트 Crush가 v1.0.0을 냈다. 단일 정적 바이너리로 macOS·리눅스·윈도우·FreeBSD에서 돌고, TUI가 기본이지만 헤드리스로도 쓴다. 이번에 자체 문서 사이트(crush.charm.land)도 생겼다.&lt;/p&gt;&lt;p&gt;가장 큰 변화는 편집기 위에 진짜 터미널을 띄워 에이전트가 직접 몰게 한 것이다. git commit의 에디터, 파이썬 REPL, gh auth login, 전체 화면 TUI처럼 키보드가 필요한 프로그램이 더 이상 멈추지 않고, 비밀번호나 2FA처럼 사람이 해야 할 순간만 ctrl+t로 키보드를 넘겨받는다.&lt;/p&gt;&lt;p&gt;긴 세션 압축도 손봤다. 최근 대화는 그대로 두고 이전 부분만 요약하며, 256KiB가 넘는 도구 출력은 잘라내고 전문을 파일로 남긴다. 요약이 일어나면 바뀐 메시지 수와 함께 대화에 카드로 표시되고 원문은 옆 파일에 저장된다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 모델을 골라 쓰는 터미널 에이전트를 찾고 있었다면 이제 v1이라 API가 흔들릴 걱정은 덜하다. 키보드를 넘겼다 받는 ctrl+t가 커밋 메시지·2FA에서 특히 편하다.&lt;/p&gt;&lt;p&gt;Hacker News · 포인트 140 · 댓글 93 · 12-12 03:05&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>xtool — Xcode 없이 iOS 앱 빌드·서명·설치</title>
+      <link>https://github.com/xtool-org/xtool</link>
+      <guid isPermaLink="false">2026-12-12-5-https://github.com/xtool-org/xtool</guid>
+      <category>GitHub</category>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;Xcode 없이 iOS 앱을 빌드·서명·설치하는 도구 xtool이 오늘 531개 별을 더해 17,437개가 됐다. SwiftPM 패키지를 iOS 앱으로 만들어 리눅스·윈도우(WSL)·macOS 어디서든 기기에 올린다.&lt;/p&gt;&lt;p&gt;xtool setup으로 Darwin Swift SDK를 깔고, xtool new·xtool dev로 프로젝트를 만들어 실행하며, 인증과 Apple Developer Services 작업도 명령줄에서 처리한다. CLI뿐 아니라 XKit·XToolSupport를 Swift 패키지로 가져다 자기 앱에 붙일 수도 있다(MIT).&lt;/p&gt;&lt;p&gt;지금 2.0 베타에서는 핫 리로드, Xcode 프로젝트 빌드, macOS 앱 컴파일까지 지원한다. 2024년 11월에 시작해 포크 1,180개, 진행 중인 이슈 142개 규모로 굴러가고 있다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 맥 없이 아이폰 앱을 굴리거나, 클로드 코드 같은 에이전트에게 빌드·서명까지 맡기고 싶을 때 Xcode 자리를 대신할 카드다.&lt;/p&gt;&lt;p&gt;GitHub · Swift · 별 17,437 · 오늘 +531&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Weave Router — 요청마다 모델을 골라 보내는 프록시</title>
+      <link>https://github.com/weave-os/router</link>
+      <guid isPermaLink="false">2026-12-12-6-https://github.com/weave-os/router</guid>
+      <category>GitHub</category>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0900</pubDate>
+      <description>&lt;p&gt;매 요청마다 모델을 골라 보내는 프록시 Weave Router가 오늘 93개 별을 더해 6,000개가 됐다. Anthropic·OpenAI·Gemini API를 그대로 받으면서 뒤에서 모델을 바꿔주므로, 클로드 코드나 코덱스 같은 도구의 엔드포인트만 갈아끼우면 된다.&lt;/p&gt;&lt;p&gt;라우팅은 HMM 분류 정책이 맡고 스트리밍·도구 호출·비전을 지원한다. npx @weave-os/router --claude처럼 도구별 설치 명령이 있고, 되돌릴 때는 --codex에 off 한 줄이다.&lt;/p&gt;&lt;p&gt;셀프호스팅도 된다. 도커와 Go 1.26 이상, 제공자 키를 준비해 make full-setup을 돌리면 라우터와 Postgres, 관리 대시보드가 뜨고 라우터 키(rk_…)가 발급된다. OpenTelemetry로 라우팅 결정과 비용을 추적할 수 있다.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;한 줄 평&lt;/strong&gt; 모델을 하나로 못 정했거나 쉬운 요청엔 싼 모델을 붙이고 싶다면 엔드포인트 한 번 바꾸는 실험이 된다. 40~70% 절감과 50ms 라우팅은 벤더가 내건 수치니 내 로그로 확인해야 한다.&lt;/p&gt;&lt;p&gt;GitHub · Go · 별 6,000 · 오늘 +93&lt;/p&gt;</description>
+    </item>
     <item>
       <title>GitLab, 모든 인스턴스 이슈 페이지에 숨겨진 AI 지시문 삽입 논란</title>
       <link>https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/</link>
